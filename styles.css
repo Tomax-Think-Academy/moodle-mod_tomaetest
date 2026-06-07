@@ -3,6 +3,17 @@
     background-color: #50D69B;
 }
 
+.activity.modtype_tomaetest .activityiconcontainer.tomax img.activityicon,
+#page-header .modicon_tomaetest.activityiconcontainer.tomax img.activityicon,
+.modchoosercontainer .modicon_tomaetest.activityiconcontainer.tomax img.activityicon {
+    filter: unset !important;
+}
+
+.activityiconcontainer.smaller.tomax img.activityicon {
+    height: 20px;
+    width: 20px;
+}
+
 /* ── View page shared styles ── */
 @media (min-width: 768px) {
     .toma-container {
