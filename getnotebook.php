@@ -56,32 +56,9 @@ if (!$graderecord) {
 $id = tomax_utils::get_external_id_for_participant($USER);
 $examid = "TET-{$moduleinstance->tet_id}-ext";
 
-$postdata = array('id' => "", 'examid' => $examid);
-$response = tg_connection::tg_post_request("GetMoodleExamLink", $postdata, [], true);
+$postdata = array('id' => $id, 'examid' => $examid);
+$response = tg_connection::tg_post_request("GetMoodleExamLinkByStudentID", $postdata, [], true);
 $response = trim($response);
-
-if ($response === "deleted") {
-    echo "<script>alert('" . get_string('notebookdeleted', 'mod_tomaetest') . "');</script>";
-    echo "<script>window.close();</script>";
-    exit;
-}
-
-if ($response === "0" || strpos($response, "Notice") !== false) {
-    if (strpos($id, ' --- ') !== false) {
-        $array = explode(' --- ', $id);
-        $id = rtrim($array[0]);
-
-        $postdata = array('id' => $id, 'examid' => $examid);
-        $response = tg_connection::tg_post_request("GetMoodleExamLink", $postdata, [], true);
-        $response = trim($response);
-    } else {
-        $id = $id . ' --- ' . strip_tags($USER->firstname) . ' ' . strip_tags($USER->lastname);
-
-        $postdata = array('id' => $id, 'examid' => $examid);
-        $response = tg_connection::tg_post_request("GetMoodleExamLink", $postdata, [], true);
-        $response = trim($response);
-    }
-}
 
 if ($response === "deleted") {
     echo "<script>alert('" . get_string('notebookdeleted', 'mod_tomaetest') . "');</script>";
